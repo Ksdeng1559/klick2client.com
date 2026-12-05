@@ -1,0 +1,26 @@
+{
+  "tenant_id": "demo-roofing",
+  "version": "0.1",
+  "classification": "synthetic",
+  "documents": [
+    {
+      "path": "profile.md",
+      "tasks": [
+        "marketing-plan",
+        "sales-plan",
+        "finance-review",
+        "executive-brief"
+      ],
+      "source": "synthetic fixture",
+      "status": "assumption"
+    },
+    {
+      "path": "marketing.md",
+      "tasks": [
+        "marketing-plan"
+      ],
+      "source": "synthetic fixture",
+      "status": "assumption"
+    }
+  ]
+}

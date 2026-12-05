@@ -1,0 +1,15 @@
+{
+  "tenant_id": "demo-other",
+  "version": "0.1",
+  "classification": "synthetic",
+  "documents": [
+    {
+      "path": "profile.md",
+      "tasks": [
+        "marketing-plan"
+      ],
+      "source": "synthetic fixture",
+      "status": "assumption"
+    }
+  ]
+}
