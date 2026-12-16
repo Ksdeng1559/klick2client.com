@@ -1,0 +1,103 @@
+[
+  {
+    "slug": "roofing",
+    "name": "Commercial roofing",
+    "headline": "Find your next commercial roofing contract.",
+    "sub": "Develop relationships with property managers, strata managers and commercial building owners.",
+    "jtbd": "Build a more consistent pipeline of commercial roofing opportunities.",
+    "pain": [
+      "Weather-driven demand",
+      "Reliance on referrals",
+      "Idle crew capacity"
+    ],
+    "buyers": [
+      "Property managers",
+      "Strata managers",
+      "Facility operators",
+      "Commercial building owners"
+    ],
+    "cta": "Find My Next Roofing Clients",
+    "deal": 10000,
+    "margin": 30
+  },
+  {
+    "slug": "trades",
+    "name": "Trades & contractors",
+    "headline": "Keep your crews working. Build your next sales pipeline.",
+    "sub": "Develop relevant commercial service and maintenance opportunities.",
+    "jtbd": "Find new contracts that fit my team's capacity and service area.",
+    "pain": [
+      "Unpredictable project schedules",
+      "Manual prospecting",
+      "Gaps between jobs"
+    ],
+    "buyers": [
+      "General contractors",
+      "Property managers",
+      "Facility managers"
+    ],
+    "cta": "Find My Next Contracts",
+    "deal": 5000,
+    "margin": 35
+  },
+  {
+    "slug": "agencies",
+    "name": "Marketing agencies",
+    "headline": "Expand your agency without expanding your payroll.",
+    "sub": "Managed white-label prospecting and business development under your authorized brand.",
+    "jtbd": "Build an acquisition function that supports my agency and its client engagements.",
+    "pain": [
+      "Founder-led sales",
+      "Inconsistent retainers",
+      "Limited prospecting capacity"
+    ],
+    "buyers": [
+      "Business owners",
+      "Marketing leaders",
+      "Agency partners"
+    ],
+    "cta": "Explore White-Label Partnership",
+    "deal": 3000,
+    "margin": 50
+  },
+  {
+    "slug": "food-exporters",
+    "name": "Food exporters",
+    "headline": "Your products. New buyers. New markets.",
+    "sub": "Research relevant international commercial buyers and distribution partners.",
+    "jtbd": "Identify and develop new distribution relationships for my products.",
+    "pain": [
+      "Uncertain market entry",
+      "Fragmented buyer research",
+      "Long sales cycles"
+    ],
+    "buyers": [
+      "Importers",
+      "Distributors",
+      "Wholesalers"
+    ],
+    "cta": "Find New Distribution Partners",
+    "deal": 20000,
+    "margin": 20
+  },
+  {
+    "slug": "professional-services",
+    "name": "Professional services",
+    "headline": "Turn your expertise into new business opportunities.",
+    "sub": "Reach relevant business decision-makers while focusing on client delivery.",
+    "jtbd": "Build a pipeline of suitable consulting and professional engagements.",
+    "pain": [
+      "Billable time lost prospecting",
+      "Referral dependence",
+      "Unqualified inquiries"
+    ],
+    "buyers": [
+      "Business owners",
+      "Executives",
+      "Commercial referral partners"
+    ],
+    "cta": "Build My Client Pipeline",
+    "deal": 7500,
+    "margin": 50
+  }
+]
