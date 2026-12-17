@@ -1,0 +1,103 @@
+[
+  {
+    "slug": "roofing",
+    "name": "Commercial roofing",
+    "headline": "Book meetings with commercial roofing decision-makers.",
+    "sub": "Turn relevant interest from property managers, strata managers and commercial building owners into booked sales appointments.",
+    "jtbd": "Get qualified roofing sales appointments booked.",
+    "pain": [
+      "Weather-driven demand",
+      "Reliance on referrals",
+      "Idle crew capacity"
+    ],
+    "buyers": [
+      "Property managers",
+      "Strata managers",
+      "Facility operators",
+      "Commercial building owners"
+    ],
+    "cta": "Build My Roofing Appointment Pipeline",
+    "deal": 10000,
+    "margin": 30
+  },
+  {
+    "slug": "trades",
+    "name": "Trades & contractors",
+    "headline": "Keep your crews working. Book your next sales appointments.",
+    "sub": "Meet qualified commercial service and maintenance prospects.",
+    "jtbd": "Get appointments with prospects whose needs fit my team's capacity and service area.",
+    "pain": [
+      "Unpredictable project schedules",
+      "Manual prospecting",
+      "Gaps between jobs"
+    ],
+    "buyers": [
+      "General contractors",
+      "Property managers",
+      "Facility managers"
+    ],
+    "cta": "Build My Appointment Pipeline",
+    "deal": 5000,
+    "margin": 35
+  },
+  {
+    "slug": "agencies",
+    "name": "Marketing agencies",
+    "headline": "More booked appointments. Less prospecting.",
+    "sub": "White-label appointment setting under your authorized brand.",
+    "jtbd": "Get qualified sales appointments for my agency or its clients.",
+    "pain": [
+      "Founder-led sales",
+      "Inconsistent retainers",
+      "Limited prospecting capacity"
+    ],
+    "buyers": [
+      "Business owners",
+      "Marketing leaders",
+      "Agency partners"
+    ],
+    "cta": "Explore White-Label Appointment Setting",
+    "deal": 3000,
+    "margin": 50
+  },
+  {
+    "slug": "food-exporters",
+    "name": "Food exporters",
+    "headline": "Book meetings with new buyers and distribution partners.",
+    "sub": "Identify, qualify and arrange appointments with relevant commercial buyers.",
+    "jtbd": "Meet qualified prospective importers and distributors.",
+    "pain": [
+      "Uncertain market entry",
+      "Fragmented buyer research",
+      "Long sales cycles"
+    ],
+    "buyers": [
+      "Importers",
+      "Distributors",
+      "Wholesalers"
+    ],
+    "cta": "Build My Buyer Appointment Pipeline",
+    "deal": 20000,
+    "margin": 20
+  },
+  {
+    "slug": "professional-services",
+    "name": "Professional services",
+    "headline": "Book meetings with the businesses that need your expertise.",
+    "sub": "Spend your time meeting qualified decision-makers instead of prospecting.",
+    "jtbd": "Get qualified consulting and professional sales appointments booked.",
+    "pain": [
+      "Billable time lost prospecting",
+      "Referral dependence",
+      "Unqualified inquiries"
+    ],
+    "buyers": [
+      "Business owners",
+      "Executives",
+      "Commercial referral partners"
+    ],
+    "cta": "Build My Appointment Pipeline",
+    "deal": 7500,
+    "margin": 50
+  }
+]

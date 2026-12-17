@@ -1,0 +1,7 @@
+---
+import Landing from '../components/Landing.astro';
+import {verticals} from '../lib/content.mjs';
+export function getStaticPaths(){return verticals.map(content=>({params:{vertical:content.slug},props:{content}}));}
+const {content}=Astro.props;
+---
+<Landing content={content}/>
