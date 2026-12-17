@@ -4,4 +4,4 @@ console.log('Seven landing pages verified');
 
 const main=readFileSync('dist/ai-lead-generation/index.html','utf8');for(const s of ['Cold email vs Google Ads vs Facebook Ads','id="booking-economics"','Video-assisted booking rate'])assert.ok(main.includes(s),s);
 
-for(const s of ['id="video-addons"','AI video sales presentation','name="video_addons"','C$1,495','C$2,995'])assert.ok(main.includes(s),s);
+for(const s of ['id="video-addons"','AI video sales presentation','name="video_addons"','C$1,195','C$2,495','id="booking-policy"','per qualified booked appointment'])assert.ok(main.includes(s),s);
