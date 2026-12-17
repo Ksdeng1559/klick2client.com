@@ -1,0 +1,23 @@
+name: Landing page build
+on:
+  pull_request:
+  push:
+    branches: ['feature/vertical-acquisition-factory']
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+      - run: npm run build
+      - run: node scripts/check-build.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: landing-pages
+          path: dist/
