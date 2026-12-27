@@ -131,7 +131,7 @@ a{color:inherit}
   .findings tr,.findings tbody th,.findings td{display:block;width:auto!important;padding:0}
   .findings tbody tr{padding:20px 0}
   .findings td{margin-top:10px}
-  .findings td:last-child::before{content:"Fix this first: ";font-weight:700}
+  .findings td:last-child::before{content:"What we’d do first: ";font-weight:700}
   .form{padding:20px}
   .foot{padding-bottom:96px}
   .phone-bar{display:block;position:fixed;inset:auto 0 0;z-index:20;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}

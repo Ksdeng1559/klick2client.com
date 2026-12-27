@@ -12,12 +12,12 @@ import { PRICE } from '../../lib/assessment.mjs';
 
 const { trade, headline } = Astro.props;
 const title = `${trade.title}, ${PRICE} | Klick2Client`;
-const cta = `Request the ${PRICE} assessment`;
+const cta = 'Ask us to look at a lead';
 const questions = [...SHARED_QUESTIONS.slice(0, 2), ...trade.questions, ...SHARED_QUESTIONS.slice(2)];
 const steps = [
-  ['Tell us about one lead', 'On a call, you pick an ad and walk us through a recent lead. Leave out the customer’s name.'],
-  ['We follow the path', 'We click through on a phone like a customer would. Then we map what your team does next.'],
-  ['You get the plan', 'It arrives within five business days of the call, once we have the examples we need. We go over it with you for 30 minutes.'],
+  ['You tell us about a lead', 'We get on a call. You pick an ad and tell us what happened with a recent lead. You can leave out the customer’s name.'],
+  ['We try it ourselves', 'We tap through from the ad on a phone, the way a customer would. Then we write out what happens on your side, step by step.'],
+  ['We go over it with you', 'You’ll have the write-up within five business days of the call, once we have the examples we need from you. Then we spend 30 minutes going through it together.'],
 ];
 ---
 <!doctype html>
@@ -48,7 +48,7 @@ const steps = [
           <h1>{headline.h1}</h1>
           <p class="lede">{headline.lede}</p>
           <a class="button" id="hero-cta" href="#request">{cta}</a>
-          <p class="note">Fixed price. You pay nothing on this page.</p>
+          <p class="note">It’s {PRICE}, and that’s the whole price. You don’t pay anything on this page.</p>
         </div>
         {trade.slug === 'roofing' && <RoofingExample />}
         {trade.slug === 'hvac' && <HvacExample />}
@@ -56,10 +56,10 @@ const steps = [
       </div></section>
 
       <section class="wrap block">
-        <h2>What your plan looks like</h2>
-        <p class="intro">{trade.findingsIntro} These three are made up to show the format.</p>
+        <h2>An example of what you’d get</h2>
+        <p class="intro">We made up these three to show you. For each problem, we tell you how we know about it and what we’d do first.</p>
         <table class="findings">
-          <thead><tr><th scope="col">Where leads go quiet</th><th scope="col">How we know</th><th scope="col">Fix this first</th></tr></thead>
+          <thead><tr><th scope="col">What we found</th><th scope="col">How we know</th><th scope="col">What we’d do first</th></tr></thead>
           <tbody>{trade.findings.map((row) => (
             <tr><th scope="row">{row.problem}</th><td><span class="proof">{row.proof}</span></td><td>{row.fix}</td></tr>
           ))}</tbody>
@@ -69,20 +69,20 @@ const steps = [
       <section class="price-band">
         <div class="wrap price-grid">
           <div>
-            <h2>What {PRICE} covers</h2>
+            <h2>What you get for {PRICE}</h2>
             <ul class="ticks">
-              <li>One ad, the page or form it opens, and what your team does next</li>
-              <li>A look at your public Google Business Profile</li>
-              <li>A map of the path from ad to booked job</li>
-              <li>Up to five problems, each marked with how we know</li>
-              <li>Three fixes in order, and a sketch of the first one</li>
-              <li>A 30-minute call to go over it</li>
+              <li>We look at one ad, the page or form it opens, and what your team does after that</li>
+              <li>We look at your Google Business Profile, the way a customer sees it</li>
+              <li>We draw out the steps from the ad to the booked job</li>
+              <li>We list up to five problems and tell you how we know about each one</li>
+              <li>We give you three fixes in order, with a sketch of the first one</li>
+              <li>We go over it all with you on a 30-minute call</li>
             </ul>
           </div>
           <div>
-            <h3>Not included</h3>
-            <p>Running your ads, building a website, setting up software and extra locations. We quote those on their own, and only if you ask.</p>
-            <h3>Is it worth it?</h3>
+            <h3>What’s not included</h3>
+            <p>We don’t run your ads, build a website, set up software or look at a second location for this price. If you want any of that, ask and we’ll quote it separately.</p>
+            <h3>How does that compare to a lead?</h3>
             <p>{trade.scale.text}</p>
             <a href={trade.scale.url}>See the LocaliQ study</a>
           </div>
@@ -95,18 +95,18 @@ const steps = [
       </section>
 
       <section class="wrap block faq-block">
-        <h2>Fair questions</h2>
+        <h2>Questions you might have</h2>
         <div class="faq">
           {questions.map(([question, answer]) => <details><summary>{question}</summary><p>{answer}</p></details>)}
-          <details><summary>What if I don’t run ads right now?</summary><p>The <a href="/automation-assessment/">general assessment</a> is the same price and starts from Google or your website instead.</p></details>
+          <details><summary>What if I don’t run ads right now?</summary><p>That’s fine. Our <a href="/automation-assessment/">general assessment</a> costs the same, and it starts from Google or your website instead of an ad.</p></details>
         </div>
       </section>
 
       <section class="request" id="request">
         <div class="wrap request-grid">
           <div>
-            <h2>{trade.closing}</h2>
-            <p>Tell us where to reach you. We’ll reply to set up the call.</p>
+            <h2>Want us to look at one of yours?</h2>
+            <p>Fill this in and we’ll get back to you to set up a call.</p>
           </div>
           <AssessmentForm industry={trade.industry} />
         </div>

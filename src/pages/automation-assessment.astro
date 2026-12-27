@@ -4,18 +4,18 @@ import '../styles/assessment.css';
 import AssessmentForm from '../components/AssessmentForm.astro';
 import { PRICE } from '../lib/assessment.mjs';
 const title = `${PRICE} Lead Flow & Automation Assessment | Klick2Client`;
-const description = `Find where inquiries get lost between Google, your website and a booked job. A fixed-fee ${PRICE} assessment for roofing and HVAC owners in Greater Vancouver and the Fraser Valley.`;
-const navLinks = [['#deliverables', 'What you get'], ['#process', 'How it works'], ['#scope', 'Scope'], ['#questions', 'Questions']];
+const description = `We go through one customer’s path with you, from Google or your website to the booked job, and write down what we’d fix first. It costs ${PRICE}. For roofing and HVAC owners in Greater Vancouver and the Fraser Valley.`;
+const navLinks = [['#deliverables', 'What you get'], ['#process', 'How it works'], ['#scope', 'What’s included'], ['#questions', 'Questions']];
 const steps = [
-  ['01', 'Show us the path', 'In a discovery call, walk us through one recent inquiry, how your team responded and what happened next. Customer details can stay hidden.'],
-  ['02', 'We trace the journey', 'We review one mobile website inquiry path, your public Google Business Profile entry points and one internal lead-handling workflow.'],
-  ['03', 'Get the decision brief', 'Within five business days after discovery and required examples, receive your findings and a 30-minute readout.'],
+  ['01', 'You tell us about a customer', 'We get on a call and you tell us about someone who got in touch recently: how your team answered and what happened after that. You can leave out their name.'],
+  ['02', 'We try it ourselves', 'We look you up on Google and use your website on a phone, the way a customer would. Then we write out what happens on your side once they get in touch.'],
+  ['03', 'We go over it with you', 'You’ll have the write-up within five business days of the call, once we have the examples we need from you. Then we spend 30 minutes going through it together.'],
 ];
 const outputs = [
-  ['Journey map', 'A clear view from Google or your website through inquiry, response, quote and booking.'],
-  ['Friction scorecard', 'Up to five issues marked as verified, client-reported or a hypothesis, with the evidence behind each.'],
-  ['Three ranked fixes', 'The quickest useful fix, the next improvement and a longer-term option, with effort and dependencies.'],
-  ['First-pilot blueprint', 'A sample workflow sketch, recommended first step and separately scoped implementation option.'],
+  ['The steps, written out', 'What a customer goes through from Google or your website to a reply, a quote and a booking.'],
+  ['Up to five problems', 'For each one, we say whether we checked it ourselves, you told us, or it’s our best guess.'],
+  ['Three things to fix', 'One you can do quickly, one to do next and one that takes longer. We tell you how much work each one is.'],
+  ['A sketch of the first fix', 'A simple drawing of how it could work. If you’d like us to build it, we quote that separately.'],
 ];
 ---
 <!doctype html>
@@ -38,8 +38,8 @@ const outputs = [
       <div class="container header-inner">
         <a class="brand" href="/" aria-label="Klick2Client home">Klick<span>2Client</span></a>
         <nav aria-label="Primary">{navLinks.map(([href, label]) => <a href={href}>{label}</a>)}</nav>
-        <a class="button button-small" href="#request">Request assessment <span aria-hidden="true">↗</span></a>
-        <details class="menu"><summary>Menu</summary><div>{navLinks.map(([href, label]) => <a href={href}>{label}</a>)}<a class="menu-cta" href="#request">Request assessment</a></div></details>
+        <a class="button button-small" href="#request">Ask for an assessment <span aria-hidden="true">↗</span></a>
+        <details class="menu"><summary>Menu</summary><div>{navLinks.map(([href, label]) => <a href={href}>{label}</a>)}<a class="menu-cta" href="#request">Ask for an assessment</a></div></details>
       </div>
     </header>
 
@@ -47,39 +47,36 @@ const outputs = [
       <section class="hero">
         <div class="container hero-grid">
           <div>
-            <p class="eyebrow"><span class="dot"></span> KLICK2CLIENT / GROWTH SYSTEMS</p>
-            <h1>Find where good inquiries get <em>lost.</em></h1>
-            <p class="lede">A focused assessment of the path from Google and your website to a booked job. See what slows response, confuses customers or adds manual work—then know what to fix first.</p>
-            <div class="hero-actions"><a class="button" href="#request">Request the {PRICE} assessment <span aria-hidden="true">↗</span></a><a class="text-link" href="#deliverables">See what’s included <span aria-hidden="true">↓</span></a></div>
-            <p class="micro">Built for owner-led roofing and HVAC teams in Greater Vancouver and the Fraser Valley.</p>
+            <h1>What happens after someone gets in touch with you?</h1>
+            <p class="lede">Some people get a quick answer. Others wait, or get missed on a busy day. We’ll go through one customer’s path with you, from Google or your website to the booked job, and write down what we’d fix first.</p>
+            <div class="hero-actions"><a class="button" href="#request">Ask for the {PRICE} assessment <span aria-hidden="true">↗</span></a><a class="text-link" href="#deliverables">See what’s included <span aria-hidden="true">↓</span></a></div>
+            <p class="micro">We do this for roofing and HVAC owners in Greater Vancouver and the Fraser Valley.</p>
           </div>
           <aside class="hero-card" aria-label="Assessment overview">
-            <div class="card-top"><span>THE ASSESSMENT</span><span class="status">FIXED SCOPE</span></div>
-            <div class="card-price">{PRICE}</div><p class="card-caption">One business location. One customer journey. A clear first move.</p>
-            <div class="journey" aria-label="Customer inquiry journey"><span>Google<br /><small>Discovery</small></span><b aria-hidden="true">→</b><span>Website<br /><small>Inquiry</small></span><b aria-hidden="true">→</b><span>Your team<br /><small>Response</small></span><b aria-hidden="true">→</b><span>Booking<br /><small>Outcome</small></span></div>
-            <div class="card-footer"><span>Written action brief</span><strong>+ 30-min readout</strong></div>
+            <div class="card-top"><span>The assessment</span></div>
+            <div class="card-price">{PRICE}</div><p class="card-caption">That’s the whole price, for one location and one customer’s path.</p>
+            <div class="journey" aria-label="The path we look at"><span>Google<br /><small>They find you</small></span><b aria-hidden="true">→</b><span>Website<br /><small>They write or call</small></span><b aria-hidden="true">→</b><span>Your team<br /><small>You get back to them</small></span><b aria-hidden="true">→</b><span>Booking<br /><small>They book</small></span></div>
+            <div class="card-footer"><span>You get a write-up</span><strong>and a 30-minute call</strong></div>
           </aside>
         </div>
       </section>
 
-      <div class="ribbon"><div class="container ribbon-inner"><span>GOOGLE BUSINESS PROFILE</span><i>◆</i><span>WEBSITE CONVERSION</span><i>◆</i><span>LEAD RESPONSE</span><i>◆</i><span>WORKFLOW EFFICIENCY</span></div></div>
-
       <section class="section container problem">
-        <div><p class="label">THE QUESTION</p><h2>More leads won’t help if the handoff is broken.</h2></div>
-        <div class="body-copy"><p>A potential customer finds your listing, checks your site and reaches out. Then what? The form may be hard to use on a phone. A message may land in the wrong inbox. A quote may wait for the next busy day.</p><p>We follow <strong>one real customer journey</strong> and separate what we can verify from what still needs testing. You leave with a priority, even when the right fix is simpler than automation.</p></div>
+        <div><h2>It’s easy to lose track of someone.</h2></div>
+        <div class="body-copy"><p>Someone finds you on Google, looks at your website and sends a message. Maybe the form is hard to use on a phone. Maybe the message goes to an inbox nobody checks. Maybe you mean to send the quote, and then the week gets busy.</p><p>We look at <strong>one real customer</strong> and what happened with them. We’ll tell you what we know for sure and what we’re only guessing at. Sometimes the fix is simple and you don’t need any software.</p></div>
       </section>
 
-      <section class="section pale" id="deliverables"><div class="container"><div class="section-heading"><div><p class="label">THE DELIVERABLE</p><h2>A decision you can act on.</h2></div><p>A practical written brief, backed by the information you can share. Unknowns stay marked as unknowns.</p></div><div class="output-grid">{outputs.map(([heading,copy],i)=><article class="output"><span class="number">0{i+1}</span><h3>{heading}</h3><p>{copy}</p></article>)}</div><p class="under-note">Also included: a simple baseline using available inquiry and booking data, and a 30-minute findings call.</p></div></section>
+      <section class="section pale" id="deliverables"><div class="container"><div class="section-heading"><div><h2>What you’ll get from us</h2></div><p>It’s a short write-up in plain English. If we don’t know something, we’ll say so.</p></div><div class="output-grid">{outputs.map(([heading,copy],i)=><article class="output"><span class="number">0{i+1}</span><h3>{heading}</h3><p>{copy}</p></article>)}</div><p class="under-note">If you have numbers on how many people get in touch and how many book, we’ll write those down too, so you have something to compare against later.</p></div></section>
 
-      <section class="section container" id="process"><div class="section-heading"><div><p class="label">THE PROCESS</p><h2>One path. Three steps.</h2></div><p>No bulk customer data or production access is needed for this assessment.</p></div><div class="steps">{steps.map(([num,heading,copy])=><article><span>{num}</span><div><h3>{heading}</h3><p>{copy}</p></div></article>)}</div></section>
+      <section class="section container" id="process"><div class="section-heading"><div><h2>How it works</h2></div><p>You don’t need to send us customer lists or give us access to your systems.</p></div><div class="steps">{steps.map(([num,heading,copy])=><article><span>{num}</span><div><h3>{heading}</h3><p>{copy}</p></div></article>)}</div></section>
 
-      <section class="section dark" id="scope"><div class="container scope-grid"><div><p class="label light-label">SCOPE & INVESTMENT</p><h2>Know exactly what {PRICE} covers.</h2><p>One location, one key mobile website or inquiry path, a public Google Business Profile scan and one internal lead-handling workflow. We include a discovery conversation, written findings and a 30-minute readout.</p><a class="button" href="#request">Request the assessment <span aria-hidden="true">↗</span></a></div><div class="scope-box"><h3>Included in your brief</h3><ul><li>One journey map and evidence-labeled scorecard</li><li>Available baseline, with gaps clearly flagged</li><li>Three prioritized improvements</li><li>One suggested first pilot and sample workflow sketch</li></ul><h3>Quoted separately if you want it</h3><p>Website changes, bot or CRM setup, deeper SEO work, multiple locations, ad management and ongoing support. Implementation is optional.</p></div></div></section>
+      <section class="section dark" id="scope"><div class="container scope-grid"><div><h2>What’s included for {PRICE}</h2><p>We look at one location, your Google Business Profile, one way people reach you through your website, and what your team does after that. We talk to you at the start and again at the end.</p><a class="button" href="#request">Ask for the assessment <span aria-hidden="true">↗</span></a></div><div class="scope-box"><h3>In the write-up</h3><ul><li>The steps a customer goes through, and up to five problems</li><li>Your numbers today, if you have them, and what’s missing</li><li>Three things to fix, in order</li><li>A sketch of the first fix</li></ul><h3>What’s not included</h3><p>We don’t change your website, set up a chatbot or CRM, do deeper SEO work, run your ads, cover extra locations or give ongoing support for this price. If you want any of that, ask and we’ll quote it separately.</p></div></div></section>
 
-      <section class="section container" id="questions"><div class="section-heading"><div><p class="label">GOOD TO KNOW</p><h2>Questions before we begin.</h2></div></div><div class="faq"><details><summary>Is this an automation installation?</summary><p>No. The {PRICE} fee covers the diagnosis, action brief and readout. Any implementation receives its own scope and quote.</p></details><details><summary>What if the problem is my website or Google listing?</summary><p>We assess the entry points in the selected journey. Your recommended first fix may be a mobile page, listing link, follow-up step or automation, depending on the evidence. This is not a full technical SEO or website redesign audit.</p></details><details><summary>Do you guarantee more bookings?</summary><p>No. The assessment identifies and ranks issues to test. Actual results depend on your traffic, process, implementation and follow-through.</p></details><details><summary>When will I receive the findings?</summary><p>Within five business days after the discovery call and required examples or access are received, subject to scheduling the readout.</p></details><details><summary>What do you need from me, and who sees it?</summary><p>One recent inquiry you can walk us through, with customer details hidden. We never need customer lists or passwords for the assessment. Our <a href="/privacy/">privacy notice</a> explains how we handle what you send.</p></details><details><summary>What happens after the assessment?</summary><p>You can make the changes yourself, use another provider or request a separate Klick2Client proposal. There is no ongoing commitment.</p></details></div></section>
+      <section class="section container" id="questions"><div class="section-heading"><div><h2>Questions you might have</h2></div></div><div class="faq"><details><summary>Are you going to set up software for me?</summary><p>Not as part of this. The {PRICE} pays for us to look, write it up and go over it with you. If you want us to build something after that, we’ll give you a separate quote.</p></details><details><summary>What if the problem is my website or Google listing?</summary><p>Then that’s what we’ll tell you. The first fix might be a page on your site, a link on your Google listing or just a follow-up call. We don’t do a full SEO or website review as part of this, though.</p></details><details><summary>Will this get me more bookings?</summary><p>We can’t promise that. We can show you where people are getting stuck and what we’d fix first. What happens after that depends on how many people find you and what you decide to change.</p></details><details><summary>How long does it take?</summary><p>You’ll have the write-up within five business days of our first call, once we have the examples we need from you. Then we find a time that works to go over it.</p></details><details><summary>What do you need from me, and who sees it?</summary><p>Just one recent customer you can tell us about, without their name. Please don’t send customer lists or passwords, because we don’t need them. Our <a href="/privacy/">privacy notice</a> explains how we handle what you send.</p></details><details><summary>What happens after that?</summary><p>That’s up to you. You can fix things yourself, get someone else to do it, or ask us for a quote. You’re not signing up for anything ongoing.</p></details></div></section>
 
-      <section class="section request-section" id="request"><div class="container request-grid"><div><p class="label">START HERE</p><h2>Find the first fix worth making.</h2><p>Tell us about your business and where inquiries may stall. We’ll reply to arrange the assessment and explain the {PRICE} payment step before work begins.</p></div><AssessmentForm /></div></section>
+      <section class="section request-section" id="request"><div class="container request-grid"><div><h2>Want us to take a look?</h2><p>Fill this in and we’ll get back to you to set up a call. We’ll explain how to pay the {PRICE} before we start any work.</p></div><AssessmentForm /></div></section>
     </main>
-    <footer><div class="container footer-inner"><a class="brand" href="/">Klick<span>2Client</span></a><p>Growth systems, built around the way your business actually works.</p><a href="/ai-lead-generation/">Looking for outbound B2B appointments?</a><a href="/privacy/">Privacy</a></div></footer>
+    <footer><div class="container footer-inner"><a class="brand" href="/">Klick<span>2Client</span></a><p>We help local businesses keep track of the people who get in touch.</p><a href="/ai-lead-generation/">Looking for outbound B2B appointments?</a><a href="/privacy/">Privacy</a></div></footer>
     <script>
       // Close the phone menu once a section is chosen, so it does not cover the page.
       const menu = document.querySelector<HTMLDetailsElement>('.menu');

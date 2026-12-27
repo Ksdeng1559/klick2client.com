@@ -14,7 +14,7 @@ const { industry } = Astro.props;
 const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
 ---
 <form id="assessment-form" class="form" novalidate>
-  <p class="form-price"><strong>{PRICE}, fixed fee.</strong> {industry ? 'One location, one ad lead, a written plan and a 30-minute call.' : 'One location, one customer journey, a written brief and a 30-minute readout.'}</p>
+  <p class="form-price"><strong>{PRICE} is the whole price.</strong> We look at {industry ? 'one ad lead' : 'one customer’s path'} for one location, write up what we find, and go over it with you on a call.</p>
   <div class="form-row">
   <label>Your name *<input name="name" required maxlength="100" autocomplete="name" /></label>
   <label>Business name *<input name="business" required maxlength="150" autocomplete="organization" /></label>
@@ -30,7 +30,7 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
       <label>City or service area *<input name="location" required maxlength="120" placeholder="Surrey and Langley" /></label>
       <div class="form-row">
       <label>Which ads are you running? (optional)<select name="ads"><option value="">Choose one</option>{AD_CHANNELS.map((item) => <option>{item}</option>)}</select></label>
-      <label>Where do leads go quiet? *<select name="stall" required><option value="">Choose one</option>{STALL_POINTS.map((item) => <option>{item}</option>)}</select></label>
+      <label>Where do you think leads get stuck? *<select name="stall" required><option value="">Choose one</option>{STALL_POINTS.map((item) => <option>{item}</option>)}</select></label>
       </div>
     </Fragment>
   ) : (
@@ -40,25 +40,25 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
       <label>City or service area *<input name="location" required maxlength="120" placeholder="Surrey and Langley" /></label>
       </div>
       <div class="form-row">
-      <label>Where do inquiries stall? *<select name="stall" required><option value="">Choose one</option>{STALL_POINTS.map((item) => <option>{item}</option>)}</select></label>
-      <label>Main lead source (optional)<select name="lead_source"><option value="">Choose one</option>{LEAD_SOURCES.map((item) => <option>{item}</option>)}</select></label>
+      <label>Where do you think people get stuck? *<select name="stall" required><option value="">Choose one</option>{STALL_POINTS.map((item) => <option>{item}</option>)}</select></label>
+      <label>Where do most of your leads come from? (optional)<select name="lead_source"><option value="">Choose one</option>{LEAD_SOURCES.map((item) => <option>{item}</option>)}</select></label>
       </div>
-      <label>What would you like to improve? (optional)<textarea name="outcome" maxlength="700" rows="3" placeholder="For example, every quote gets a follow-up within two days"></textarea></label>
+      <label>What would you like to be better? (optional)<textarea name="outcome" maxlength="700" rows="3" placeholder="For example, every quote gets a follow-up within two days"></textarea></label>
       <label>Best time to reach you (optional)<input name="contact_time" maxlength="100" placeholder="Weekdays after 3 pm" /></label>
     </Fragment>
   )}
   <label class="consent"><input name="permission" type="checkbox" required /><span>I agree to be contacted about this assessment request. This does not subscribe me to marketing messages.</span></label>
   {siteKey && <div class="cf-turnstile" data-sitekey={siteKey} data-action="assessment" data-size="flexible" data-theme="light"></div>}
-  <button class="button" type="submit" disabled>Request my assessment <span aria-hidden="true">↗</span></button>
+  <button class="button" type="submit" disabled>Send my request <span aria-hidden="true">↗</span></button>
   <p id="form-status" role="status" aria-live="polite"></p>
   <a id="email-instead" class="button button-outline" hidden>Open my request as an email</a>
   <p class="micro form-note">No payment is taken here. Please don’t send customer lists or passwords. See our <a href="/privacy/">privacy notice</a>.</p>
   <noscript>Please email <a href={`mailto:${SALES_EMAIL}?subject=${encodeURIComponent(`${PRICE} assessment request`)}`}>{SALES_EMAIL}</a> to request an assessment.</noscript>
 </form>
 <div id="assessment-done" class="form form-done" tabindex="-1" hidden>
-  <h3>Request received.</h3>
-  <p>Thanks. We’ll reply to <strong id="done-email"></strong> to arrange your discovery call and explain the {PRICE} payment step. Nothing has been charged.</p>
-  <p>Before the call, think of one recent inquiry you can walk us through. Customer details can stay hidden.</p>
+  <h3>Thanks, we’ve got it.</h3>
+  <p>We’ll email you at <strong id="done-email"></strong> to set up a call. We’ll explain how to pay the {PRICE} then. You haven’t been charged anything.</p>
+  <p>Before the call, think of someone who got in touch recently that you can tell us about. You can leave out their name.</p>
 </div>
 {siteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
 
