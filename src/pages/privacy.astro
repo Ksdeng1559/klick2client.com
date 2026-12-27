@@ -1,0 +1,33 @@
+---
+/** Privacy notice for website inquiry forms. Wording needs owner approval before launch. */
+import '../styles/assessment.css';
+import { SALES_EMAIL } from '../lib/assessment.mjs';
+---
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy notice | Klick2Client</title>
+    <meta name="description" content="What Klick2Client collects when you send an inquiry, why, and how to reach us about it." />
+    <meta name="robots" content="noindex,nofollow" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <header class="site-header"><div class="container header-inner"><a class="brand" href="/" aria-label="Klick2Client home">Klick<span>2Client</span></a></div></header>
+    <main class="container section prose">
+      <h1>Privacy notice</h1>
+      <p>This notice covers the inquiry forms on this website.</p>
+      <h2>What we collect</h2>
+      <p>The details you enter: your name, business name, email address, what you tell us about your business and, if you choose to add them, your phone number, website and best time to reach you. If you arrived from one of our campaigns, we also record which campaign it was.</p>
+      <p>Please leave out your customers’ personal details and anything confidential.</p>
+      <h2>Why we use it</h2>
+      <p>To reply to your request, arrange the work you asked about and understand which campaigns bring in inquiries. Sending a request does not add you to a marketing list, and we do not sell your details.</p>
+      <h2>Who handles it</h2>
+      <p>Our team, plus the service providers that host this website, check that submissions come from real people and deliver email to us. Those providers may process information outside Canada, where it is subject to local law.</p>
+      <h2>Your choices</h2>
+      <p>You can ask to see, correct or delete the information you sent, or withdraw your permission to be contacted. Email <a href={`mailto:${SALES_EMAIL}?subject=Privacy%20request`}>{SALES_EMAIL}</a>.</p>
+      <p><a href="/automation-assessment/">Back to the assessment</a></p>
+    </main>
+  </body>
+</html>

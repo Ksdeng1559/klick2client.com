@@ -1,0 +1,128 @@
+---
+/**
+ * Request form for the paid assessment. Questions follow the Lead Concierge PRD, section 10.
+ * Normal route: POST to /api/assessment, then show a confirmation.
+ * Backup route: if that fails, offer the same details as a pre-filled email.
+ */
+import { INDUSTRIES, LEAD_SOURCES, PRICE, SALES_EMAIL, STALL_POINTS } from '../lib/assessment.mjs';
+// Public by design. When unset (local or preview builds) no bot check is shown.
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
+---
+<form id="assessment-form" class="form" novalidate>
+  <p class="form-price"><strong>{PRICE}, fixed fee.</strong> One location, one customer journey, a written brief and a 30-minute readout.</p>
+  <div class="form-row">
+  <label>Your name *<input name="name" required maxlength="100" autocomplete="name" /></label>
+  <label>Business name *<input name="business" required maxlength="150" autocomplete="organization" /></label>
+  </div>
+  <div class="form-row">
+  <label>Business email *<input name="email" type="email" required maxlength="254" autocomplete="email" /></label>
+  <label>Phone (optional)<input name="phone" type="tel" maxlength="40" autocomplete="tel" /></label>
+  </div>
+  <label>Website (optional)<input name="website" inputmode="url" autocapitalize="none" maxlength="300" autocomplete="url" placeholder="example.com" /></label>
+  <div class="form-row">
+  <label>Industry *<select name="industry" required><option value="">Choose one</option>{INDUSTRIES.map((item) => <option>{item}</option>)}</select></label>
+  <label>City or service area *<input name="location" required maxlength="120" placeholder="Surrey and Langley" /></label>
+  </div>
+  <div class="form-row">
+  <label>Where do inquiries stall? *<select name="stall" required><option value="">Choose one</option>{STALL_POINTS.map((item) => <option>{item}</option>)}</select></label>
+  <label>Main lead source (optional)<select name="lead_source"><option value="">Choose one</option>{LEAD_SOURCES.map((item) => <option>{item}</option>)}</select></label>
+  </div>
+  <label>What would you like to improve? (optional)<textarea name="outcome" maxlength="700" rows="3" placeholder="For example, every quote gets a follow-up within two days"></textarea></label>
+  <label>Best time to reach you (optional)<input name="contact_time" maxlength="100" placeholder="Weekdays after 3 pm" /></label>
+  <label class="consent"><input name="permission" type="checkbox" required /><span>I agree to be contacted about this assessment request. This does not subscribe me to marketing messages.</span></label>
+  {siteKey && <div class="cf-turnstile" data-sitekey={siteKey} data-action="assessment" data-size="flexible" data-theme="light"></div>}
+  <button class="button" type="submit" disabled>Request my assessment <span aria-hidden="true">↗</span></button>
+  <p id="form-status" role="status" aria-live="polite"></p>
+  <a id="email-instead" class="button button-outline" hidden>Send it by email instead</a>
+  <p class="micro form-note">No payment is taken here. Please don’t send customer lists or passwords. See our <a href="/privacy/">privacy notice</a>.</p>
+  <noscript>Please email <a href={`mailto:${SALES_EMAIL}?subject=${encodeURIComponent(`${PRICE} assessment request`)}`}>{SALES_EMAIL}</a> to request an assessment.</noscript>
+</form>
+<div id="assessment-done" class="form form-done" tabindex="-1" hidden>
+  <h3>Request received.</h3>
+  <p>Thanks. We’ll reply to <strong id="done-email"></strong> to arrange your discovery call and explain the {PRICE} payment step. Nothing has been charged.</p>
+  <p>Before the call, think of one recent inquiry you can walk us through. Customer details can stay hidden.</p>
+</div>
+{siteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+
+<script>
+  import { FIELDS, SALES_EMAIL, UTM_KEYS, buildMailto, validateRequest } from '../lib/assessment.mjs';
+
+  const form = document.querySelector<HTMLFormElement>('#assessment-form')!;
+  const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+  const status = document.querySelector<HTMLElement>('#form-status')!;
+  const emailLink = document.querySelector<HTMLAnchorElement>('#email-instead')!;
+  const done = document.querySelector<HTMLElement>('#assessment-done')!;
+  const control = (key: string) => form.elements.namedItem(key) as HTMLInputElement | null;
+
+  /** Read the form plus any campaign tags in the page address. */
+  function readRequest() {
+    const values = new FormData(form);
+    const params = new URLSearchParams(location.search);
+    return {
+      ...Object.fromEntries(FIELDS.map(({ key }) => [key, String(values.get(key) ?? '')])),
+      ...Object.fromEntries(UTM_KEYS.map((key) => [key, params.get(key) ?? ''])),
+      page: location.pathname,
+      permission: values.has('permission'),
+      token: String(values.get('cf-turnstile-response') ?? ''),
+    };
+  }
+
+  /** Mark each problem field, explain the first problem and move focus to it. */
+  function showErrors(errors: Record<string, string>) {
+    const keys = [...FIELDS.map(({ key }) => key), 'permission'];
+    for (const key of keys) {
+      if (errors[key]) control(key)?.setAttribute('aria-invalid', 'true');
+      else control(key)?.removeAttribute('aria-invalid');
+    }
+    const first = keys.find((key) => errors[key]);
+    status.textContent = first ? errors[first] : '';
+    status.classList.toggle('is-error', Boolean(first));
+    if (first) control(first)?.focus();
+    return Boolean(first);
+  }
+
+  function offerEmail(mailto: string) {
+    emailLink.href = mailto;
+    emailLink.hidden = false;
+    status.classList.add('is-error');
+    status.textContent = `We couldn’t send this from the page. Your details are still here: use the button below to email them, or write to ${SALES_EMAIL}.`;
+  }
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    emailLink.hidden = true;
+    const request = readRequest();
+    const { data, errors } = validateRequest(request);
+    if (showErrors(errors)) return;
+
+    submit.disabled = true; // Prevent a second click while the first is in flight.
+    status.textContent = 'Sending your request…';
+    try {
+      const response = await fetch('/api/assessment', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(request),
+        signal: AbortSignal.timeout(20_000),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (response.ok && result.ok) {
+        document.querySelector('#done-email')!.textContent = data.email;
+        form.hidden = true;
+        done.hidden = false;
+        done.focus();
+        return;
+      }
+      if (response.status === 422 && showErrors(result.errors ?? {})) return;
+      console.warn('[assessment] request not accepted', response.status);
+      offerEmail(buildMailto(data));
+    } catch (error) {
+      console.warn('[assessment] request failed', error);
+      offerEmail(buildMailto(data));
+    } finally {
+      submit.disabled = false;
+      // Bot-check tokens work once, so fetch a new one before any retry.
+      (window as any).turnstile?.reset();
+    }
+  });
+  submit.disabled = false;
+</script>
