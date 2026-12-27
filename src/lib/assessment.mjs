@@ -6,7 +6,7 @@
  * runs validateRequest() again on whatever it receives.
  */
 /** The one place the assessment price is set; the page, form and emails all read it. */
-export const PRICE = 'C$500';
+export const PRICE = 'C$300';
 export const SALES_EMAIL = 'sales@klicksmartai.com';
 export const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
 
