@@ -1,0 +1,26 @@
+---
+/**
+ * One cold night. The line is the house cooling down while the lead waits.
+ * x runs from 9 pm (30) to 9 am (390), 30 units an hour. y is the temperature.
+ */
+---
+<figure class="example night">
+  <p class="night-title">House temperature while the lead waits</p>
+  <svg viewBox="0 0 420 262" role="img" aria-labelledby="night-desc">
+    <title id="night-desc">Made-up example. The house cools from 20 to 13 degrees between 9 pm and 9 am. The ad lead arrives at 9:14 pm, the homeowner books another company at 9:40 pm, and your first call back is at 8:05 am.</title>
+    <path class="night-area" d="M30 62 C120 92 230 158 390 184 V220 H30Z" />
+    <path class="night-line" d="M30 62 C120 92 230 158 390 184" />
+    <text class="night-temp" x="30" y="46">20°</text>
+    <text class="night-temp" x="390" y="172" text-anchor="end">13°</text>
+    <path class="night-axis" d="M30 220H390" />
+    <text x="30" y="244">9 pm</text><text x="210" y="244" text-anchor="middle">3 am</text><text x="390" y="244" text-anchor="end">9 am</text>
+    <path class="night-wait" d="M37 14H362M37 8V20M362 8V20" />
+    <text class="night-gap" x="200" y="36" text-anchor="middle">10 hours 51 minutes</text>
+  </svg>
+  <ol>
+    <li><b>9:14 pm</b><span>Someone taps your ad and fills in the form. Their heat is out.</span></li>
+    <li><b>9:40 pm</b><span>They call another company, and someone picks up.</span></li>
+    <li><b>8:05 am</b><span>Your office opens and calls them back.</span></li>
+  </ol>
+  <figcaption>We made this night up. With you, we’d look at a real one.</figcaption>
+</figure>

@@ -1,0 +1,130 @@
+---
+/** Shared page for every trade. Only the words, the colours and the opening example change. */
+import '@fontsource-variable/archivo/wdth.css';
+import '../../styles/assessment-form.css';
+import '../../styles/trade.css';
+import AssessmentForm from '../AssessmentForm.astro';
+import RoofingExample from './RoofingExample.astro';
+import HvacExample from './HvacExample.astro';
+import TradesExample from './TradesExample.astro';
+import { SHARED_QUESTIONS } from '../../content/trades.mjs';
+import { PRICE } from '../../lib/assessment.mjs';
+
+const { trade, headline } = Astro.props;
+const title = `${trade.title}, ${PRICE} | Klick2Client`;
+const cta = 'Ask us to look at a lead';
+const questions = [...SHARED_QUESTIONS.slice(0, 2), ...trade.questions, ...SHARED_QUESTIONS.slice(2)];
+const steps = [
+  ['You tell us about a lead', 'We get on a call. You pick an ad and tell us what happened with a recent lead. You can leave out the customer’s name.'],
+  ['We try it ourselves', 'We tap through from the ad on a phone, the way a customer would. Then we write out what happens on your side, step by step.'],
+  ['We go over it with you', 'You’ll have the write-up within five business days of the call, once we have the examples we need from you. Then we spend 30 minutes going through it together.'],
+];
+---
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={headline.lede} />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={headline.lede} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body class={`trade-${trade.slug}`}>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="hero">
+      <div class="wrap top">
+        <a class="brand" href="/automation-assessment/" aria-label="Klick2Client assessment">Klick<span>2Client</span></a>
+        <p>{trade.audience}</p>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero"><div class="wrap opening">
+        <div class="pitch">
+          <h1>{headline.h1}</h1>
+          <p class="lede">{headline.lede}</p>
+          <a class="button" id="hero-cta" href="#request">{cta}</a>
+          <p class="note">It’s {PRICE}, and that’s the whole price. You don’t pay anything on this page.</p>
+        </div>
+        {trade.slug === 'roofing' && <RoofingExample />}
+        {trade.slug === 'hvac' && <HvacExample />}
+        {trade.slug === 'trades' && <TradesExample />}
+      </div></section>
+
+      <section class="wrap block">
+        <h2>An example of what you’d get</h2>
+        <p class="intro">We made up these three to show you. For each problem, we tell you how we know about it and what we’d do first.</p>
+        <table class="findings">
+          <thead><tr><th scope="col">What we found</th><th scope="col">How we know</th><th scope="col">What we’d do first</th></tr></thead>
+          <tbody>{trade.findings.map((row) => (
+            <tr><th scope="row">{row.problem}</th><td><span class="proof">{row.proof}</span></td><td>{row.fix}</td></tr>
+          ))}</tbody>
+        </table>
+      </section>
+
+      <section class="price-band">
+        <div class="wrap price-grid">
+          <div>
+            <h2>What you get for {PRICE}</h2>
+            <ul class="ticks">
+              <li>We look at one ad, the page or form it opens, and what your team does after that</li>
+              <li>We look at your Google Business Profile, the way a customer sees it</li>
+              <li>We draw out the steps from the ad to the booked job</li>
+              <li>We list up to five problems and tell you how we know about each one</li>
+              <li>We give you three fixes in order, with a sketch of the first one</li>
+              <li>We go over it all with you on a 30-minute call</li>
+            </ul>
+          </div>
+          <div>
+            <h3>What’s not included</h3>
+            <p>We don’t run your ads, build a website, set up software or look at a second location for this price. If you want any of that, ask and we’ll quote it separately.</p>
+            <h3>How does that compare to a lead?</h3>
+            <p>{trade.scale.text}</p>
+            <a href={trade.scale.url}>See the LocaliQ study</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap block">
+        <h2>How it works</h2>
+        <ol class="steps">{steps.map(([name, text]) => <li><h3>{name}</h3><p>{text}</p></li>)}</ol>
+      </section>
+
+      <section class="wrap block faq-block">
+        <h2>Questions you might have</h2>
+        <div class="faq">
+          {questions.map(([question, answer]) => <details><summary>{question}</summary><p>{answer}</p></details>)}
+          <details><summary>What if I don’t run ads right now?</summary><p>That’s fine. Our <a href="/automation-assessment/">general assessment</a> costs the same, and it starts from Google or your website instead of an ad.</p></details>
+        </div>
+      </section>
+
+      <section class="request" id="request">
+        <div class="wrap request-grid">
+          <div>
+            <h2>Want us to look at one of yours?</h2>
+            <p>Fill this in and we’ll get back to you to set up a call.</p>
+          </div>
+          <AssessmentForm industry={trade.industry} />
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap foot"><p>Klick2Client</p><a href="/privacy/">Privacy</a></footer>
+    <div class="phone-bar" id="phone-bar" hidden><a class="button" href="#request">{cta}</a></div>
+
+    <script>
+      // Keep one request button in view on phones, but never two at once and never over the form.
+      const bar = document.querySelector<HTMLElement>('#phone-bar')!;
+      const visible = new Set<Element>();
+      const watcher = new IntersectionObserver((entries) => {
+        for (const entry of entries) entry.isIntersecting ? visible.add(entry.target) : visible.delete(entry.target);
+        bar.hidden = visible.size > 0;
+      });
+      for (const id of ['#hero-cta', '#request']) watcher.observe(document.querySelector(id)!);
+    </script>
+  </body>
+</html>

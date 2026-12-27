@@ -13,6 +13,7 @@ export const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_conten
 /** Intake questions follow the Lead Concierge PRD, section 10. */
 export const INDUSTRIES = ['Roofing', 'HVAC', 'Other trade or local service'];
 export const LEAD_SOURCES = ['Google search or Maps', 'Website', 'Referrals', 'Paid ads', 'Social media', 'Other or not sure'];
+export const AD_CHANNELS = ['Google Ads', 'Facebook or Instagram ads', 'Both', 'Not running ads now'];
 export const STALL_POINTS = ['Being found online', 'Website or inquiry form', 'Response time', 'Quote follow-up or booking', 'Other or not sure'];
 
 /** One row per form field. `multiline` keeps line breaks; `options` limits the answer to a list. */
@@ -25,6 +26,7 @@ export const FIELDS = [
   { key: 'industry', label: 'Industry', required: true, max: 60, options: INDUSTRIES },
   { key: 'location', label: 'Location', required: true, max: 120 },
   { key: 'lead_source', label: 'Main lead source', required: false, max: 60, options: LEAD_SOURCES },
+  { key: 'ads', label: 'Ads running now', required: false, max: 60, options: AD_CHANNELS },
   { key: 'stall', label: 'Where inquiries stall', required: true, max: 60, options: STALL_POINTS },
   { key: 'outcome', label: 'Desired outcome', required: false, max: 700, multiline: true },
   { key: 'contact_time', label: 'Best time to reach you', required: false, max: 100 },

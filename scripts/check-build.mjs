@@ -13,3 +13,8 @@ const {PRICE}=await import('../src/lib/assessment.mjs');
 const assessment=readFileSync('dist/automation-assessment/index.html','utf8');for(const s of [PRICE,'id="assessment-form"','name="permission"','href="/privacy/"','class="menu"','noindex'])assert.ok(assessment.includes(s),'assessment: '+s);
 const privacy=readFileSync('dist/privacy/index.html','utf8');for(const s of ['Privacy notice','noindex','sales@klicksmartai.com'])assert.ok(privacy.includes(s),'privacy: '+s);
 console.log('Assessment page and privacy notice verified');
+
+// Trade pages: both headline versions exist, name the price and stay hidden from search engines
+const {TRADES}=await import('../src/content/trades.mjs');
+for(const {slug,industry} of TRADES)for(const version of ['','b/']){const route='automation-assessment/'+slug+'/'+version;const html=readFileSync('dist/'+route+'index.html','utf8');for(const s of [PRICE,'id="assessment-form"','value="'+industry+'"','made up','href="/privacy/"','id="phone-bar"','noindex'])assert.ok(html.includes(s),route+': '+s);}
+console.log('Trade pages verified, two versions each');

@@ -21,3 +21,9 @@ To turn on submissions:
 5. Send one test request and confirm it arrives. Outcomes are logged without personal details; view them with `npx wrangler pages deployment tail`.
 
 Before publishing: approve the privacy notice wording, then remove the `noindex` tag from the page and the block in `public/robots.txt`. CRM entry and online payment are not included. The price is set once, as `PRICE` in `src/lib/assessment.mjs`.
+
+## Trade pages (`/automation-assessment/roofing/`, `/hvac/`, `/trades/`)
+
+Each trade has two headline versions for the conversion test: the plain address leads with the problem, and the same address with `b/` added leads with the offer. Words live in `src/content/trades.mjs`. The form, price and endpoint are shared with the assessment page, and each lead records the address it came from, which identifies the version.
+
+Pages queue `assessment_view`, `assessment_form_start`, `assessment_request_sent` and `assessment_email_fallback` in `window.dataLayer`. No measurement tool is installed, so nothing is sent anywhere. Before adding one, name it in the privacy notice. Do not send paid traffic until request delivery is turned on, because requests cannot be counted while they open as email drafts.
