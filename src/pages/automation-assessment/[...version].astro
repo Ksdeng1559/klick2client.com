@@ -1,0 +1,19 @@
+---
+/**
+ * Builds each trade page at two addresses, one per headline version:
+ *   /automation-assessment/roofing/     problem headline (A)
+ *   /automation-assessment/roofing/b/   offer headline (B)
+ * Separate addresses let an ad platform split traffic and tell sales which version a lead saw.
+ */
+import TradePage from '../../components/trade/TradePage.astro';
+import { TRADES } from '../../content/trades.mjs';
+
+export function getStaticPaths() {
+  return TRADES.flatMap((trade) => [
+    { params: { version: trade.slug }, props: { trade, headline: trade.headlines.a } },
+    { params: { version: `${trade.slug}/b` }, props: { trade, headline: trade.headlines.b } },
+  ]);
+}
+const { trade, headline } = Astro.props;
+---
+<TradePage trade={trade} headline={headline} />

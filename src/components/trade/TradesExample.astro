@@ -1,0 +1,19 @@
+---
+/** Four leads from one day, drawn as job tickets. The empty "Who has it?" line is the point. */
+const tickets = [
+  { from: 'Missed call, 8:12 am', job: 'Kitchen leak in Langley', now: 'In your voicemail' },
+  { from: 'Facebook message, 11:30 am', job: 'Quote for a panel upgrade', now: 'Not opened' },
+  { from: 'Website form, 1:05 pm', job: 'Hot water tank in Surrey', now: 'In the office email' },
+  { from: 'Text, 3:47 pm', job: '“Can you come tomorrow?”', now: 'On your phone, in your truck' },
+];
+---
+<figure class="example tickets">
+  <ol>{tickets.map((ticket) => (
+    <li>
+      <b>{ticket.job}</b>
+      <span>{ticket.from}</span>
+      <dl><dt>Where it is</dt><dd>{ticket.now}</dd><dt>Who has it?</dt><dd class="blank"><span class="sr">Nobody</span></dd></dl>
+    </li>
+  ))}</ol>
+  <figcaption>A made-up day. Four paid leads, and nobody’s name on them.</figcaption>
+</figure>

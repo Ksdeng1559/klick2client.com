@@ -3,13 +3,18 @@
  * Request form for the paid assessment. Questions follow the Lead Concierge PRD, section 10.
  * Normal route: POST to /api/assessment, then show a confirmation.
  * Backup route: if that fails, offer the same details as a pre-filled email.
+ *
+ * On a trade page, pass `industry`: the page already tells us the trade, so the form drops
+ * that question and the three optional ones, and asks which ads are running instead.
+ * The page loads styles/assessment-form.css, before its own styles.
  */
-import { INDUSTRIES, LEAD_SOURCES, PRICE, SALES_EMAIL, STALL_POINTS } from '../lib/assessment.mjs';
+import { AD_CHANNELS, INDUSTRIES, LEAD_SOURCES, PRICE, SALES_EMAIL, STALL_POINTS } from '../lib/assessment.mjs';
+const { industry } = Astro.props;
 // Public by design. When unset (local or preview builds) no bot check is shown.
 const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
 ---
 <form id="assessment-form" class="form" novalidate>
-  <p class="form-price"><strong>{PRICE}, fixed fee.</strong> One location, one customer journey, a written brief and a 30-minute readout.</p>
+  <p class="form-price"><strong>{PRICE}, fixed fee.</strong> {industry ? 'One location, one ad lead, a written plan and a 30-minute call.' : 'One location, one customer journey, a written brief and a 30-minute readout.'}</p>
   <div class="form-row">
   <label>Your name *<input name="name" required maxlength="100" autocomplete="name" /></label>
   <label>Business name *<input name="business" required maxlength="150" autocomplete="organization" /></label>
@@ -19,16 +24,29 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
   <label>Phone (optional)<input name="phone" type="tel" maxlength="40" autocomplete="tel" /></label>
   </div>
   <label>Website (optional)<input name="website" inputmode="url" autocapitalize="none" maxlength="300" autocomplete="url" placeholder="example.com" /></label>
-  <div class="form-row">
-  <label>Industry *<select name="industry" required><option value="">Choose one</option>{INDUSTRIES.map((item) => <option>{item}</option>)}</select></label>
-  <label>City or service area *<input name="location" required maxlength="120" placeholder="Surrey and Langley" /></label>
-  </div>
-  <div class="form-row">
-  <label>Where do inquiries stall? *<select name="stall" required><option value="">Choose one</option>{STALL_POINTS.map((item) => <option>{item}</option>)}</select></label>
-  <label>Main lead source (optional)<select name="lead_source"><option value="">Choose one</option>{LEAD_SOURCES.map((item) => <option>{item}</option>)}</select></label>
-  </div>
-  <label>What would you like to improve? (optional)<textarea name="outcome" maxlength="700" rows="3" placeholder="For example, every quote gets a follow-up within two days"></textarea></label>
-  <label>Best time to reach you (optional)<input name="contact_time" maxlength="100" placeholder="Weekdays after 3 pm" /></label>
+  {industry ? (
+    <Fragment>
+      <input type="hidden" name="industry" value={industry} />
+      <label>City or service area *<input name="location" required maxlength="120" placeholder="Surrey and Langley" /></label>
+      <div class="form-row">
+      <label>Which ads are you running? (optional)<select name="ads"><option value="">Choose one</option>{AD_CHANNELS.map((item) => <option>{item}</option>)}</select></label>
+      <label>Where do leads go quiet? *<select name="stall" required><option value="">Choose one</option>{STALL_POINTS.map((item) => <option>{item}</option>)}</select></label>
+      </div>
+    </Fragment>
+  ) : (
+    <Fragment>
+      <div class="form-row">
+      <label>Industry *<select name="industry" required><option value="">Choose one</option>{INDUSTRIES.map((item) => <option>{item}</option>)}</select></label>
+      <label>City or service area *<input name="location" required maxlength="120" placeholder="Surrey and Langley" /></label>
+      </div>
+      <div class="form-row">
+      <label>Where do inquiries stall? *<select name="stall" required><option value="">Choose one</option>{STALL_POINTS.map((item) => <option>{item}</option>)}</select></label>
+      <label>Main lead source (optional)<select name="lead_source"><option value="">Choose one</option>{LEAD_SOURCES.map((item) => <option>{item}</option>)}</select></label>
+      </div>
+      <label>What would you like to improve? (optional)<textarea name="outcome" maxlength="700" rows="3" placeholder="For example, every quote gets a follow-up within two days"></textarea></label>
+      <label>Best time to reach you (optional)<input name="contact_time" maxlength="100" placeholder="Weekdays after 3 pm" /></label>
+    </Fragment>
+  )}
   <label class="consent"><input name="permission" type="checkbox" required /><span>I agree to be contacted about this assessment request. This does not subscribe me to marketing messages.</span></label>
   {siteKey && <div class="cf-turnstile" data-sitekey={siteKey} data-action="assessment" data-size="flexible" data-theme="light"></div>}
   <button class="button" type="submit" disabled>Request my assessment <span aria-hidden="true">↗</span></button>
@@ -46,6 +64,7 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
 
 <script>
   import { FIELDS, SALES_EMAIL, UTM_KEYS, buildMailto, validateRequest } from '../lib/assessment.mjs';
+  import { track } from '../lib/track.mjs';
 
   const form = document.querySelector<HTMLFormElement>('#assessment-form')!;
   const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
@@ -83,6 +102,7 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
 
   /** `placeholder` is true while online sending is switched off on purpose, which is not an error. */
   function offerEmail(mailto: string, placeholder = false) {
+    track('assessment_email_fallback');
     emailLink.href = mailto;
     emailLink.hidden = false;
     status.classList.toggle('is-error', !placeholder);
@@ -90,6 +110,10 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
       ? 'One more step: use the button below to open your request as an email, then press send.'
       : `We couldn’t send this from the page. Your details are still here: use the button below to email them, or write to ${SALES_EMAIL}.`;
   }
+
+  // Steps for the conversion test: who saw the page, who began the form, who finished.
+  track('assessment_view');
+  form.addEventListener('input', () => track('assessment_form_start'), { once: true });
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
@@ -109,6 +133,7 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
       });
       const result = await response.json().catch(() => ({}));
       if (response.ok && result.ok) {
+        track('assessment_request_sent');
         document.querySelector('#done-email')!.textContent = data.email;
         form.hidden = true;
         done.hidden = false;

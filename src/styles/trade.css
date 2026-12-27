@@ -1,0 +1,140 @@
+/* Trade pages. One layout; each trade sets its own colours and opening example.
+   Roofing: slate shingles and chalk-line blue. HVAC: a cold night and a furnace flame.
+   Trades: carbon-copy job tickets and ballpoint blue. */
+:root{--ink:#1d282e;--muted:#4c5a62;--line:#d3dadd;--blue:#0754d0;--hero:#e8edee;--hero-ink:#1d282e;--hero-muted:#42525a;--band:#2f3d45;--tint:#f1f4f4;--focus:#0754d0}
+.trade-hvac{--ink:#1a2148;--muted:#4d5478;--line:#d5d9ea;--hero:#1b2453;--hero-ink:#fff;--hero-muted:#cdd5f3;--band:#1b2453;--tint:#f0f2fb}
+.trade-trades{--ink:#23283a;--muted:#50566a;--line:#d6d9e2;--hero:#dfe5ee;--hero-ink:#23283a;--hero-muted:#454c62;--band:#263a7c;--tint:#f2f4f9}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:#fff;font:400 17px/1.55 "Archivo Variable",system-ui,sans-serif}
+h1,h2,h3{margin:0;font-stretch:112%;font-weight:750;text-wrap:balance}
+h1{font-size:clamp(35px,4.7vw,60px);line-height:1.06;letter-spacing:-.022em}
+h2{font-size:clamp(27px,3.1vw,38px);line-height:1.15;letter-spacing:-.015em}
+h3{font-size:19px;line-height:1.3}
+p{margin:0}
+ol,ul{margin:0;padding:0;list-style:none}
+a{color:inherit}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.skip,.sr{position:absolute;left:-9999px}
+.skip:focus{left:8px;top:8px;background:#fff;color:var(--ink);padding:12px;z-index:30}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+
+/* Opening */
+.hero{background:var(--hero);color:var(--hero-ink);overflow:hidden}
+.trade-hvac .hero{--action:#ffab4a;--action-hover:#ffbd70;--on-action:#1b2453;--focus:#fff}
+.top{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-block:20px}
+.top p{font-size:15px;color:var(--hero-muted);text-align:right}
+.brand{font-size:23px;font-weight:800;letter-spacing:-.03em;text-decoration:none;padding-block:6px}
+.brand span{color:var(--blue)}
+.trade-hvac .brand span{color:#9cc0ff}
+.opening{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:64px;align-items:center;padding-block:52px 84px}
+.lede{font-size:19px;color:var(--hero-muted);margin:22px 0 30px;max-width:34em}
+.button{min-height:52px}
+.note{font-size:15px;color:var(--hero-muted);margin-top:14px}
+.example{margin:0}
+.example b{font-weight:700}
+.example figcaption{font-size:14px;color:var(--hero-muted);margin-top:18px}
+
+/* Roofing: the lead slides down the roof */
+.roof{position:relative}
+.roof-plane{position:absolute;inset:26px -60px 40px -30px;clip-path:polygon(0 0,100% 74%,100% 100%,0 100%);background:repeating-linear-gradient(90deg,#0000 0 46px,#0002 46px 48px),repeating-linear-gradient(0deg,#52636c 0 24px,#465760 24px 26px,#4b5c65 26px 50px,#3f4f57 50px 52px)}
+.roof ol{position:relative;display:grid;gap:12px}
+.roof li{width:62%;margin-left:calc(var(--step)*9.5%);background:#fff;border-radius:3px;padding:12px 16px;display:grid;font-size:16px;line-height:1.4;box-shadow:0 2px 0 #1d282e40}
+.roof li b{font-size:15px;color:var(--blue)}
+.roof li:last-child{background:#ffe1d6}
+.roof li:last-child b{color:#9c2f0d}
+.roof figcaption{position:relative;padding-top:26px}
+
+/* HVAC: the house cools while the lead waits */
+.night-title{font-weight:700;margin-bottom:12px}
+.night svg{display:block;width:100%;height:auto;overflow:visible}
+.night text{fill:#cdd5f3;font:500 14px "Archivo Variable",system-ui,sans-serif}
+.night .night-temp{fill:#fff;font-size:21px;font-weight:750}
+.night .night-gap{fill:#ffc27a;font-size:16px;font-weight:700}
+.night-area{fill:#4c7fe03d}
+.night-line{fill:none;stroke:#8fb8ff;stroke-width:4;stroke-linecap:round}
+.night-axis{stroke:#6673ac;stroke-width:1.5}
+.night-wait{fill:none;stroke:#ffab4a;stroke-width:2.5}
+.night ol{margin-top:14px}
+.night li{display:grid;grid-template-columns:84px 1fr;gap:10px;padding:9px 0;border-top:1px solid #404b85;font-size:16px;line-height:1.4}
+.night li b{color:#ffc27a}
+
+/* Trades: carbon-copy job tickets */
+.tickets ol{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tickets li{background:#fff;padding:16px 16px 14px;display:flex;flex-direction:column;border-top:5px dotted var(--hero);font-size:15px;line-height:1.4;box-shadow:0 2px 0 #23283a26}
+.tickets li:nth-child(2){background:#ffe98c}
+.tickets li:nth-child(3){background:#fbcfd6}
+.tickets li:nth-child(4){background:#ffe98c}
+.tickets li b{font-size:17px;line-height:1.3}
+.tickets dl{margin:auto 0 0;padding-top:14px}
+.tickets dt{font-weight:650}
+.tickets dd{margin:0 0 8px}
+.tickets .blank{height:23px;margin:0;border-bottom:2px solid #23283a99}
+
+/* Sections */
+.block{padding-block:80px}
+.intro{color:var(--muted);margin:14px 0 30px;max-width:60ch}
+.findings{width:100%;border-collapse:collapse;text-align:left}
+.findings thead th{font-size:15px;font-weight:650;color:var(--muted);padding:0 24px 12px 0}
+.findings tbody tr{border-top:1px solid var(--line)}
+.findings tbody th,.findings td{padding:20px 24px 20px 0;vertical-align:top}
+.findings tbody th{font-size:19px;font-weight:700;line-height:1.35;width:38%}
+.findings td:nth-child(2){width:18%}
+.proof{display:inline-block;background:var(--tint);border-radius:4px;padding:3px 10px;font-size:15px;font-weight:600;white-space:nowrap}
+.price-band{background:var(--band);color:#fff;padding-block:76px;--focus:#fff}
+.price-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:72px}
+.price-grid p{color:#dde4ec;margin:8px 0 28px}
+.price-grid h3+p:last-of-type{margin-bottom:8px}
+.price-grid a{display:inline-block;padding-block:6px;color:#fff}
+.ticks{margin-top:26px;display:grid;gap:12px;font-size:18px}
+.ticks li{padding-left:32px;position:relative}
+.ticks li::before{content:"";position:absolute;left:4px;top:5px;width:8px;height:14px;border:solid #ffc27a;border-width:0 3px 3px 0;transform:rotate(42deg)}
+.steps{counter-reset:step;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:32px}
+.steps li{counter-increment:step}
+.steps li::before{content:counter(step);display:block;font-size:40px;font-weight:800;font-stretch:112%;line-height:1;color:var(--blue);margin-bottom:14px}
+.steps p{color:var(--muted);margin-top:6px}
+.faq-block{display:grid;grid-template-columns:.6fr 1.4fr;gap:56px;padding-top:0}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;font-weight:700;font-size:18px;padding:17px 0}
+.faq p{color:var(--muted);padding:0 0 20px 20px;max-width:62ch}
+.request{background:var(--tint);padding-block:76px;scroll-margin-top:0}
+.request-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:start}
+.request-grid>div:first-child p{color:var(--muted);margin-top:14px;font-size:18px}
+.request .form{box-shadow:none;border-color:var(--line)}
+.request .form label{font-size:15px}
+.request .micro{font-size:14px;color:var(--muted)}
+.foot{display:flex;justify-content:space-between;align-items:center;padding-block:26px;font-size:15px;color:var(--muted)}
+.foot a{padding-block:8px}
+.phone-bar{display:none}
+
+@media(max-width:900px){
+  .opening{grid-template-columns:1fr;gap:44px;padding-block:28px 60px}
+  .price-grid,.faq-block,.request-grid{grid-template-columns:1fr;gap:32px}
+  .steps{grid-template-columns:1fr;gap:28px}
+  .block{padding-block:60px}
+  .faq-block{padding-top:0}
+  .price-band,.request{padding-block:56px}
+}
+@media(max-width:700px){
+  .top{flex-direction:column;align-items:flex-start;gap:0;padding-block:14px}
+  .top p{text-align:left;font-size:14px}
+  .opening{padding-top:18px}
+  .lede{font-size:18px;margin:16px 0 24px}
+  .pitch .button{width:100%}
+  .roof li{width:74%;margin-left:calc(var(--step)*6.5%)}
+  .roof-plane{inset:26px -20px 44px -20px}
+  .tickets ol{gap:10px}
+  .tickets li{padding:13px 12px}
+  /* Findings stack: the problem, how we know, then the fix */
+  .findings thead{position:absolute;left:-9999px}
+  .findings tr,.findings tbody th,.findings td{display:block;width:auto!important;padding:0}
+  .findings tbody tr{padding:20px 0}
+  .findings td{margin-top:10px}
+  .findings td:last-child::before{content:"Fix this first: ";font-weight:700}
+  .form{padding:20px}
+  .foot{padding-bottom:96px}
+  .phone-bar{display:block;position:fixed;inset:auto 0 0;z-index:20;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}
+  .phone-bar .button{width:100%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

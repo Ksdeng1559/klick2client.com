@@ -1,0 +1,33 @@
+/* Request form and buttons, shared by the general assessment page and the trade pages.
+   Each page sets the colour variables; --action lets a page pick its own button colour. */
+.button{display:inline-flex;align-items:center;justify-content:center;gap:24px;padding:15px 22px;background:var(--action,var(--blue));border:1px solid var(--action,var(--blue));border-radius:8px;color:var(--on-action,#fff);text-decoration:none;font:inherit;font-weight:750;cursor:pointer;text-align:center}
+.button:hover{background:var(--action-hover,#0647b3)}
+.button:disabled{opacity:.6;cursor:not-allowed}
+.form{background:#fff;padding:30px;border:1px solid #d1e1f7;border-radius:12px;display:grid;gap:17px;box-shadow:0 16px 50px #1755a50f}
+.form label{font-weight:700;font-size:14px;display:grid;gap:7px}
+.form input:not([type=checkbox]),.form select,.form textarea{width:100%;font:inherit;font-weight:400;padding:11px 12px;border:1px solid #c8d5e6;border-radius:7px;color:var(--ink);background:#fff}
+.form textarea{resize:vertical}
+.form .consent{display:flex;align-items:flex-start;gap:9px;line-height:1.35;font-weight:500}
+.consent input{margin-top:3px}
+.form button{width:100%}
+.form #form-status{color:var(--muted);font-size:12px;margin:0}
+.form-price{margin:0;padding-bottom:16px;border-bottom:1px solid var(--line);font-size:15px;color:var(--muted)}
+.form-price strong{color:var(--ink)}
+.form-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px;align-items:end}
+@media(max-width:700px){
+  .form-row{grid-template-columns:1fr}
+}
+[hidden]{display:none!important}
+.button-outline{background:#fff;color:var(--blue)}
+.button-outline:hover{color:#fff}
+.form [aria-invalid=true]{border-color:#b3261e;outline-color:#b3261e}
+.form #form-status:empty{display:none}
+.form #form-status{font-size:14px}
+.form #form-status.is-error{color:#b3261e;font-weight:650}
+.form-note{margin:0}
+.form-done{align-content:start;outline:none}
+.form-done h3{font-size:26px;letter-spacing:-.03em;margin:0}
+.form-done p{margin:0;color:var(--muted)}
+.form select{min-height:46px}
+.form .consent input{flex:none;width:20px;height:20px;margin-top:0}
+.form-note a{display:inline-block;padding-block:8px}

@@ -1,0 +1,15 @@
+---
+/** One lead sliding down a roof, from the ad at the ridge to silence at the gutter. */
+const steps = [
+  ['Monday, 10:40 am', 'A homeowner clicks your ad and asks for a quote.'],
+  ['Monday, 4:55 pm', 'You climb down and see the email.'],
+  ['Thursday', 'You inspect the roof.'],
+  ['Friday', 'The estimate goes out.'],
+  ['16 days later', 'Nobody has called. They signed with someone else.'],
+];
+---
+<figure class="example roof">
+  <div class="roof-plane" aria-hidden="true"></div>
+  <ol>{steps.map(([when, what], i) => <li style={`--step:${i}`}><b>{when}</b><span>{what}</span></li>)}</ol>
+  <figcaption>A made-up lead. Yours may go quiet somewhere else.</figcaption>
+</figure>
