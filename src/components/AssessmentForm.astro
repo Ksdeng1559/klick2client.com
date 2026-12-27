@@ -33,7 +33,7 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
   {siteKey && <div class="cf-turnstile" data-sitekey={siteKey} data-action="assessment" data-size="flexible" data-theme="light"></div>}
   <button class="button" type="submit" disabled>Request my assessment <span aria-hidden="true">↗</span></button>
   <p id="form-status" role="status" aria-live="polite"></p>
-  <a id="email-instead" class="button button-outline" hidden>Send it by email instead</a>
+  <a id="email-instead" class="button button-outline" hidden>Open my request as an email</a>
   <p class="micro form-note">No payment is taken here. Please don’t send customer lists or passwords. See our <a href="/privacy/">privacy notice</a>.</p>
   <noscript>Please email <a href={`mailto:${SALES_EMAIL}?subject=${encodeURIComponent(`${PRICE} assessment request`)}`}>{SALES_EMAIL}</a> to request an assessment.</noscript>
 </form>
@@ -81,11 +81,14 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
     return Boolean(first);
   }
 
-  function offerEmail(mailto: string) {
+  /** `placeholder` is true while online sending is switched off on purpose, which is not an error. */
+  function offerEmail(mailto: string, placeholder = false) {
     emailLink.href = mailto;
     emailLink.hidden = false;
-    status.classList.add('is-error');
-    status.textContent = `We couldn’t send this from the page. Your details are still here: use the button below to email them, or write to ${SALES_EMAIL}.`;
+    status.classList.toggle('is-error', !placeholder);
+    status.textContent = placeholder
+      ? 'One more step: use the button below to open your request as an email, then press send.'
+      : `We couldn’t send this from the page. Your details are still here: use the button below to email them, or write to ${SALES_EMAIL}.`;
   }
 
   form.addEventListener('submit', async (event) => {
@@ -114,7 +117,7 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
       }
       if (response.status === 422 && showErrors(result.errors ?? {})) return;
       console.warn('[assessment] request not accepted', response.status);
-      offerEmail(buildMailto(data));
+      offerEmail(buildMailto(data), response.status === 503);
     } catch (error) {
       console.warn('[assessment] request failed', error);
       offerEmail(buildMailto(data));
